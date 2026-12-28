@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>업무 메신저(Slack) 기반 업무 누락 탐지 AI 서비스 — POC 현황판</title>
+<style>
+  :root {
+    --primary: #1e3a7a;
+    --primary-light: #3a5a9a;
+    --bg: #f8f9fc;
+    --card-bg: #ffffff;
+    --border: #dde2ed;
+    --text: #1f2937;
+    --muted: #5f6b7a;
+    --ok: #167c3a;
+    --warn: #b45309;
+    --link: #1e3a7a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans Gothic", "Nanum Gothic", "Malgun Gothic", sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+  }
+  .container { max-width: 880px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 26px; color: var(--primary); margin: 0 0 4px; }
+  h2 { font-size: 17px; color: var(--primary); margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--border); }
+  h3 { font-size: 14px; color: var(--primary-light); margin: 14px 0 4px; }
+  p { margin: 5px 0; }
+  .topic { text-align: center; padding: 36px 0 20px; }
+  .topic .num {
+    font-size: 96px; font-weight: 800; color: #d5dbe8; line-height: 1;
+  }
+  .topic h1 { font-size: 24px; margin-top: 6px; }
+  .topic .sub { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 13px; }
+  th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #eef2f8; color: var(--primary); font-weight: 600; }
+  td.num { text-align: center; font-weight: 700; color: var(--primary); white-space: nowrap; }
+  .ok { color: var(--ok); font-weight: 600; }
+  .progress { color: var(--warn); font-weight: 600; }
+  .muted { color: var(--muted); }
+  ul { margin: 4px 0 10px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  .box { background: #f0f4fb; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin: 8px 0; }
+  .box-warn { background: #fdf3e7; border: 1px solid #e8c49a; border-radius: 8px; padding: 12px 14px; margin: 8px 0; }
+  .link { color: var(--link); text-decoration: none; }
+  .link:hover { text-decoration: underline; }
+  .small { font-size: 12px; color: var(--muted); }
+  .footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+  code { background: #eef2f8; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ===== 주제 페이지 ===== -->
+<div class="topic">
+  <div class="num">01</div>
+  <h1>업무 메신저(Slack) 기반<br>업무 누락 탐지 AI 서비스</h1>
+  <div class="sub">POC 진행 현황판 · 2026-12-23</div>
+</div>
+
+<!-- ===== 1. 현재 해결 중인 과제 ===== -->
+<h2>1. 현재 해결 중인 과제</h2>
+<p>슬랙 단일 채널(3명 이상 참여, DM 제외)에서 오가는 대화를 실시간으로 받아, 아래를 수행하는 서비스.</p>
+<ul>
+  <li><strong>업무 지시</strong>와 <strong>단순 채팅(잡담·질문)</strong>을 자동으로 구분</li>
+  <li>업무 지시로 판단되면 <strong>담당자·기한·업무 내용</strong>을 추출해 사원별 현황에 반영</li>
+  <li>기한 임박·미완료·담당자 미확인 건에 대해 <strong>자동 팔로우업(리마인드)</strong> 발송</li>
+</ul>
+<p class="small">카톡은 현재 실시간 수신 봇이 불가하여 이번 범위에서 배제, 슬랙 단일 채널만 대상.</p>
+
+<!-- ===== 2. 현재 상태 ===== -->
+<h2>2. 현재 상태</h2>
+<h3>■ 완료된 것 — AI 구현 1~5단계 + 검토</h3>
+<table>
+  <tr><th style="width:26%">단계/작업</th><th>상태</th><th>주요 산출물</th></tr>
+  <tr>
+    <td>1단계: 연동·인터페이스 확정</td>
+    <td class="ok">완료</td>
+    <td>step1-agreement.md, README.md, AGENT_STRUCTURE.md</td>
+  </tr>
+  <tr>
+    <td>2단계: 분류 에이전트 프로토타입</td>
+    <td class="ok">완료</td>
+    <td>classifier.py + llm_responder.py(Mock) + test_classifier.py (10/10)</td>
+  </tr>
+  <tr>
+    <td>3단계: 추출 에이전트</td>
+    <td class="ok">완료</td>
+    <td>extractor.py + test_extractor.py (9/9)<br><span class="small">(보완: 앞잡담 삭제·마감 뉘앙스 보존·trailing 이모티콘 제거 반영)</span></td>
+  </tr>
+  <tr>
+    <td>4단계: 대표 에이전트 오케스트레이션</td>
+    <td class="ok">완료</td>
+    <td>orchestrator.py + test_orchestrator.py (7/7)</td>
+  </tr>
+  <tr>
+    <td>5단계: 테스트·점진적 가동</td>
+    <td class="ok">연결 성공</td>
+    <td>Socket Mode 연결 성공, 봇 실행 중.<br><span class="small">Bot Token(auth.test/users.list) invalid_auth — Bot Token 재확인 필요</span></td>
+  </tr>
+</table>
+
+<h3>■ 문서 작업</h3>
+<table>
+  <tr><th style="width:34%">문서</th><th>상태</th><th>내용</th></tr>
+  <tr><td>PRD</td><td class="ok">완료</td><td>요구사항·범위·오류율 정의 (PRD.md)</td></tr>
+  <tr><td>POC 실무 문서</td><td class="ok">완료</td><td>구성·흐름·테스트·연동 준비 (POC_실무문서.md)</td></tr>
+  <tr><td>제약 검토</td><td class="ok">완료</td><td>단일 채널·Slack API 제약·담당자 특정 등 (constraints-review.md)</td></tr>
+  <tr><td>AI 입력 설계</td><td class="ok">완료</td><td>필수/선택/메타데이터 입력 설계 (ai-input-design.md)</td></tr>
+  <tr><td>POC 범위 검토</td><td class="ok">완료</td><td>DM 제외·분류 구현 가능성·미지정 처리 등 (poc-scope-review.md)</td></tr>
+  <tr><td>검토 에이전트</td><td class="ok">완료</td><td>5종 검토(1단계/제약/AI입력/POC범위/2~4단계) 모두 PASS (reviewer.py)</td></tr>
+</table>
+
+<h3>■ 실제 Slack 연동 시험 — 현재 이슈</h3>
+<div class="box-warn">
+  <strong>상황:</strong> Slack 앱(A0CUB5WEAR5), Socket Mode 활성화 완료.<br>
+  <strong>App Token:</strong> <code>xapp-1-A0CUB5WEAR5-...</code> 설정 후 <code>apps.connections.open</code> 호출 → Socket Mode 연결 성공.<br>
+  <strong>Bot Token:</strong> <code>auth.test</code> / <code>users.list</code> 호출 시 <code>invalid_auth</code> (Bot Token 재확인 필요).<br>
+  <span class="small">→ 봇 실행 자체는 정상. 단, Bot Token(xoxb-...)이 유효하지 않으면 봇 user_id·사람 user_id 조회 불가, DM 발송도 실패 가능.</span>
+</div>
+
+<!-- ===== 3. 로드맵 ===== -->
+<h2>3. 로드맵 (Option 1 → 3 → 2 → 4 → 5)</h2>
+<table>
+  <tr><th style="width:14%">순서</th><th>내용</th><th>상태</th></tr>
+  <tr><td>Option 1</td><td><strong>실제 Slack 연동 (Socket Mode)</strong> — App Token(xapp-...) 설정 → Socket Mode 연결 성공 → bot.py 실행 → 채널 메시지 수신→분류→추출→팔로우업 결정 동작. Bot Token 재확인 필요.</td><td class="ok">연결 성공 (Bot Token 확인 중)</td></tr>
+  <tr><td>Option 3</td><td><strong>실제 오류율 측정 준비</strong> — 대상 채널 실제 메시지 샘플 수집 → 사람 라벨링(금표준) → 모델 결과 비교 → 과탐지율/누락율/담당자 정확도/내용·기한 추출 정확도 지표 산출</td><td class="muted">대기</td></tr>
+  <tr><td>Option 2</td><td><strong>LLM 연동</strong> — 실제 LLM API 연결 시 llm_responder.py에 RealLLMResponder 추가 (현재는 MockResponder로 동작)</td><td class="muted">대기</td></tr>
+  <tr><td>Option 4</td><td><strong>이후 기능 확장</strong> — 다중 채널, 실제 팔로우업 스케줄링·기한 환산, 현황판 연동, 스레드/맥락 강화 등</td><td class="muted">대기</td></tr>
+  <tr><td>Option 5</td><td><strong>프로젝트 마무리</strong></td><td class="muted">대기</td></tr>
+</table>
+
+<!-- ===== 4. 막힌 것과 도움이 필요한 것 ===== -->
+<h2>4. 막힌 것과 도움이 필요한 것</h2>
+<div class="box-warn">
+  <strong>■ 현재 막힌 것</strong>
+  <ul>
+    <li><strong>Bot Token invalid_auth</strong> (<code>auth.test</code> / <code>users.list</code>)<br>
+      → Bot Token(xoxb-...)이 유효하지 않을 가능성. Slack 앱 → OAuth & Permissions에서 Bot Token 재확인.<br>
+      → 확인되면 <code>export SLACK_BOT_TOKEN="xoxb-..."</code> 재설정 후 봇 재시작.</li>
+    <li><strong>App Token invalid_auth</strong> — 해결됨<br>
+      → <code>xapp-1-A0CUB5WEAR5-...</code> 발급·설정 후 Socket Mode 연결 성공 확인.</li>
+  </ul>
+</div>
+<div class="box">
+  <strong>■ 도움이 필요한 것</strong>
+  <ul>
+    <li>Slack 앱 설정에서 App-Level Token 발급 진행 가능 여부 (Basic Information → App-Level Tokens → Generate Token)</li>
+    <li>발급 후 <code>export SLACK_APP_TOKEN="xapp-..."</code> 설정 → <code>python3 agent/bot.py</code> 재실행 검토</li>
+    <li>대상 테스트 채널 확정 (어느 채널? public/private? 8:2 실제 확인)</li>
+  </ul>
+</div>
+<div class="box">
+  <strong>■ 아직 확정 안 된 것 (문서상 미정 항목)</strong>
+  <ul>
+    <li>대상 테스트 채널 확정 (어느 채널? public/private? 8:2 실제 확인)</li>
+    <li>팔로우업 실제 발송·스케줄링 시점</li>
+    <li>기한 실제 일시 환산 시점</li>
+    <li>현황판 시스템/인터페이스 확정</li>
+    <li>오류율 측정용 샘플 기간·라벨링 인원·목표 수치</li>
+  </ul>
+</div>
+
+<!-- ===== 5. 결과물 링크 ===== -->
+<h2>5. 결과물 링크</h2>
+<h3>■ 프로젝트 폴더</h3>
+<p><code>/Users/js/Downloads/금천 AX컨설텅 계약과정 자료/chat-ai/</code></p>
+
+<h3>■ 파일</h3>
+<table>
+  <tr><th style="width:34%">파일</th><th>역할</th></tr>
+  <tr><td>PRD.md</td><td>요구사항·범위·오류율 정의</td></tr>
+  <tr><td>POC_실무문서.md</td><td>구성·흐름·테스트·연동 준비</td></tr>
+  <tr><td>agent/classifier.py</td><td>분류 에이전트 (업무지시/비업무)</td></tr>
+  <tr><td>agent/llm_responder.py</td><td>MockResponder (규칙 기반, credential 없이 동작)</td></tr>
+  <tr><td>agent/extractor.py</td><td>추출 에이전트 (담당자·기한·업무내용·팔로우업 결정)</td></tr>
+  <tr><td>agent/orchestrator.py</td><td>대표 에이전트 오케스트레이션</td></tr>
+  <tr><td>agent/bot.py</td><td>Slack 봇 (Socket Mode 연결·수신·처리·발송)</td></tr>
+  <tr><td>agent/reviewer.py</td><td>검토 에이전트 (5종 검토)</td></tr>
+  <tr><td>agent/test_classifier.py</td><td>분류 시험 (10/10)</td></tr>
+  <tr><td>agent/test_extractor.py</td><td>추출 시험 (9/9)</td></tr>
+  <tr><td>agent/test_orchestrator.py</td><td>오케스트레이션 시험 (7/7)</td></tr>
+  <tr><td>step1-agreement.md</td><td>1단계: 연동·인터페이스 확정</td></tr>
+  <tr><td>constraints-review.md</td><td>제약 사항 검토</td></tr>
+  <tr><td>ai-input-design.md</td><td>AI 서비스 입력 설계</td></tr>
+  <tr><td>poc-scope-review.md</td><td>POC 범위 검토</td></tr>
+</table>
+
+<h3>■ 시험 결과 요약</h3>
+<ul>
+  <li><strong>분류 시험</strong>: 10/10 통과 — "점심 메뉴는 뭐예요?" → 비업무, "다음주 월요일까지 이메일 처리해주세요" → 업무지시 등</li>
+  <li><strong>추출 시험</strong>: 9/9 통과 — '@철수 다음주 월요일까지 이메일 처리해주세요' → 담당자=철수, 기한/내용 보존 / '보고서 작성해주세요. 점심 전에 끝내면 좋고요 ㅎㅎ' → 마감 뉘앙스 보존, ㅎㅎ만 제거 / '점심 드셨어요? 보고서 작성해주세요' → 앞잡담 삭제, 업무만 보존</li>
+  <li><strong>오케스트레이션 시험</strong>: 7/7 통과 — 메시지→분류→추출→팔로우업 결정까지 엔드투엔드</li>
+  <li><strong>검토</strong>: 5종 검토 모두 PASS</li>
+</ul>
+
+<!-- ===== 에이전트 사용 명시 ===== -->
+<div class="footer">
+  <strong>에이전트 사용 명시</strong><br>
+  본 현황판은 AI 에이전트(Solar)가 프로젝트 요구사항을 받아 단계별로 구현·검토·정리하여 작성하였다.<br><br>
+  수행 역할:<br>
+  &nbsp;&nbsp;- 단계별 구현 (분류·추출·오케스트레이션·봇 코드)<br>
+  &nbsp;&nbsp;- 단계별 검토 에이전트 운영 (5종 검토, 모두 PASS)<br>
+  &nbsp;&nbsp;- PRD·POC 실무 문서·현황판 작성·보완<br><br>
+  작성 시점: 2026-12-23 (POC 진행 중, 실제 Slack 연동 시험 단계 — App Token 수정 필요)
+</div>
+
+</div>
+</body>
+</html>

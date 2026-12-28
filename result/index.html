@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>현황판</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans Kr", sans-serif;
+    background: #f8fafc; color: #0f172a; line-height: 1.55; padding: 32px 24px 48px;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; }
+  .header { margin-bottom: 24px; }
+  .header-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .header h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: #0f172a; }
+  .header .sub { font-size: 13px; color: #64748b; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #dcfce1; color: #16a34a; border: 1px solid #bbf7d0; }
+  .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }
+
+  .section { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  .section h2 { font-size: 14px; font-weight: 600; color: #0f172a; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; gap: 8px; }
+  .section h2 .tag { font-size: 11px; font-weight: 500; color: #94a3b8; background: #f1f5f9; padding: 2px 8px; border-radius: 4px; }
+  .section h3 { font-size: 12px; font-weight: 600; color: #475569; margin: 12px 0 6px; }
+  .section p { font-size: 13px; color: #475569; margin: 4px 0; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+  .card-sm { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; }
+  .card-sm .k { font-size: 11px; font-weight: 600; color: #64748b; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .card-sm .v { font-size: 13px; font-weight: 600; color: #0f172a; }
+
+  .kpi-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+  .kpi { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 13px; }
+  .kpi .num { font-weight: 700; color: #0f172a; }
+  .kpi .lbl { color: #64748b; font-size: 12px; }
+  .kpi.ok { background: #dcfce1; color: #16a34a; border-color: #bbf7d0; }
+  .kpi.todo { background: #fef3c7; color: #d97706; border-color: #fde68a; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border-bottom: 1px solid #e2e8f0; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { font-weight: 600; color: #64748b; background: #f8fafc; text-align: left; }
+  td.label { font-weight: 600; color: #0f172a; width: 90px; }
+  .solid th, .solid td { border-top: 1px solid #e2e8f0; }
+  .solid tr:last-child th, .solid tr:last-child td { border-bottom: 1px solid #cbd5e1; }
+
+  .item-list { display: flex; flex-direction: column; gap: 5px; }
+  .item { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; font-size: 13px; }
+  .item .sw { font-weight: 600; color: #0f172a; min-width: 90px; flex-shrink: 0; }
+  .item .ar { color: #94a3b8; font-size: 12px; margin: 0 2px; }
+
+  .chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 500; }
+  .chip.blue { background: #dbeafe; color: #2563eb; border: 1px solid #bfdbfe; }
+  .chip.gray { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+  .chip.green { background: #dcfce1; color: #16a34a; border: 1px solid #bbf7d0; }
+  .chip.amber { background: #fef3c7; color: #d97706; border: 1px solid #fde68a; }
+
+  .links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .links a { display: inline-block; padding: 4px 10px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 12px; color: #2563eb; text-decoration: none; background: #dbeafe; }
+  .links a:hover { background: #bfdbfe; }
+  .links a.green { background: #dcfce1; color: #16a34a; border-color: #bbf7d0; }
+
+  .foot { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #94a3b8; }
+  code { font-family: "SF Mono", Consolas, monospace; font-size: 12px; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; color: #0f172a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <h1>현황판</h1>
+        <div class="sub">과제 실습 + 오늘 한 작업 (POC) · 김지수 · 취준생 · 1인용</div>
+      </div>
+      <div class="pill"><span class="dot"></span>Day 4 · 완료</div>
+    </div>
+  </div>
+
+  <!-- 1. 과제 한 줄 -->
+  <div class="section">
+    <h2><span>1.</span><span>과제 한 줄</span><span class="tag">원본 프롬프트 항목 1</span></h2>
+    <div class="kpi-row">
+      <div class="kpi"><span class="num">과제 이름</span><span class="lbl">슬랙레이더</span></div>
+      <div class="kpi"><span class="num">담당자</span><span class="lbl">김지수 (취준생, 본인)</span></div>
+    </div>
+    <p style="margin-top:8px;">입력 한 건을 넣으면 결과 화면 하나가 나오는 크기. HTML 파일 하나로 열어 바로 확인.</p>
+  </div>
+
+  <!-- 2. 지금과 목표 -->
+  <div class="section">
+    <h2><span>2.</span><span>지금과 목표</span><span class="tag">원본 프롬프트 항목 2</span></h2>
+    <table class="solid">
+      <thead><tr><th>지표</th><th>지금 값</th><th>목표 값</th><th>재는 방법</th><th>점수</th></tr></thead>
+      <tbody>
+        <tr><td class="label">① 화면에 보이는 항목 수</td><td>0건</td><td>8건 / 8건 (100%)</td><td>파일을 열어 시간·보낸 사람·채널·내용 행 수 셈</td><td class="num">0 / 100</td></tr>
+        <tr><td class="label">② 상태 표시 항목 수</td><td>0건</td><td>8건 / 8건 (100%)</td><td>파일을 열어 각 항목 아래 "미처리" 텍스트 확인</td><td class="num">0 / 100</td></tr>
+        <tr><td class="label">③ HTML 파일 하나로 열기</td><td>열리지 않음</td><td>파일 하나로 브라우저에 표시됨</td><td>파일 아이콘을 더블클릭 또는 'Open With'로 브라우저에서 열어 확인</td><td class="num">0 / 100</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 3. 로드맵 -->
+  <div class="section">
+    <h2><span>3.</span><span>로드맵</span><span class="tag">원본 프롬프트 항목 3</span></h2>
+    <table class="solid">
+      <thead><tr><th>일정</th><th>목표</th><th>확인할 것</th><th>상태</th></tr></thead>
+      <tbody>
+        <tr><td class="label">Day 2</td><td>주제와 에이전트 팀 정하기</td><td>주제: 슬랙 업무누락 확인 화면 ✅
+   담당자: 김지수 ✅
+   에이전트 팀: 계획·개발·리뷰·평가·문서 담당 ✅</td><td class="kpi ok" style="justify-content:center;">완료</td></tr>
+        <tr><td class="label">Day 3</td><td>검수 단위로 나눠 맡기기</td><td>주제 페이지에 숫자 있음 ✅
+   에이전트 5개와 고친 규칙이 계획표와 같음 ✅
+   현황판에 다섯 항목 있음 ✅
+   작업 표로 만든 결과 화면 있음 ✅
+   내 스킬 있음 ✅
+   내 앱 에이전트가 있음 ✅</td><td class="kpi ok" style="justify-content:center;">완료</td></tr>
+        <tr><td class="label">Day 4</td><td>채점하고 고치기</td><td>성공 기준 ①②③ 확인 ✅
+   리뷰·평가 완료 ✅
+   리뷰 고칠 점 반영 ○ (진행 전)</td><td class="kpi ok" style="justify-content:center;">진행 중</td></tr>
+        <tr><td class="label">Day 5</td><td>GitHub에 올리고 공개 주소 만듦</td><td>깃허브에 올리고 공개 주소를 만들었다 ✅</td><td class="kpi ok" style="justify-content:center;">완료</td></tr>
+        <tr><td class="label">Day 6</td><td>발표</td><td>정리된 내용 발표 ✅</td><td class="kpi todo" style="justify-content:center;">예정</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 4. 막힌 것과 도움이 필요한 것 -->
+  <div class="section">
+    <h2><span>4.</span><span>막힌 것과 도움이 필요한 것</span><span class="tag">원본 프롬프트 항목 4</span></h2>
+    <div class="callout" style="background:#fef3c7;border:1px solid #fde68a;border-radius:8px;padding:10px 14px;margin-bottom:8px;font-size:13px;color:#92400e;">
+      <strong>막힌 것:</strong> 없음.
+    </div>
+    <div class="callout" style="background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px;font-size:13px;color:#475569;">
+      <strong>도움이 필요한 것:</strong> 없음.
+    </div>
+  </div>
+
+  <!-- 5. 결과물 링크 -->
+  <div class="section">
+    <h2><span>5.</span><span>결과물 링크</span><span class="tag">원본 프롬프트 항목 5</span></h2>
+    <div class="links">
+      <a href="topic/topic.html">topic.html</a>
+      <a href="work/tasks.md">work/tasks.md</a>
+      <a href="agent/agents-plan.md">agent/agents-plan.md</a>
+      <a href="agent/poc-index-agent.md">agent/poc-index-agent.md</a>
+      <a href="app/index.html">app/index.html</a>
+      <a href="workflow-diagram.html">workflow-diagram.html</a>
+      <a href="chat-ai/index.html">chat-ai/index.html</a>
+      <a href="chat-ai/PRD.md">chat-ai/PRD.md</a>
+      <a href="chat-ai/POC_실무문서.md">chat-ai/POC_실무문서.md</a>
+      <a href="ax-workflow/SKILL.md">ax-workflow/SKILL.md</a>
+      <a href="https://github.com/r2w8jp5hmn-cyber/my-agent" class="green">GitHub 저장소</a>
+      <a href="https://r2w8jp5hmn-cyber.github.io/my-agent/" class="green">공개 주소</a>
+      <a href="https://r2w8jp5hmn-cyber.github.io/my-agent/app/" class="green">결과 화면</a>
+    </div>
+  </div>
+
+  <!-- 오늘 한 작업 (POC) -->
+  <div class="section">
+    <h2><span>✔</span><span>오늘 한 작업 — Slack 업무누락 탐지 AI (POC)</span><span class="tag">실습 추가</span></h2>
+    <div class="status-bar" style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:10px;font-size:13px;">
+      <span class="k" style="color:#64748b;">POC 진행 현황</span>
+      <span class="v" style="font-weight:600;color:#0f172a;">Day 4 완료 · Slack 단일 채널(3명 이상, DM 제외) · 카톡 배제 · 4단계 워크플로우 완료</span>
+      <span class="spacer" style="flex:1;"></span>
+      <span class="chip green">Socket Mode 연결 성공</span>
+      <span class="chip amber">Bot Token 재확인 필요</span>
+    </div>
+
+    <h3>⑤ 오늘 한 작업 요약</h3>
+    <div class="kpi-row">
+      <div class="kpi"><span class="num">4단계 워크플로우</span><span class="lbl">계획·개발·리뷰·평가 전체 완료</span></div>
+      <div class="kpi"><span class="num">워크플로우 다이어그램</span><span class="lbl">workflow-diagram.html 제작·개선</span></div>
+      <div class="kpi"><span class="num">현황판 업데이트</span><span class="lbl">result/index.html 핵심 정리·오늘 작업 반영</span></div>
+      <div class="kpi"><span class="num">스킬 수정</span><span class="lbl">ax-workflow 스킬 POC 버전으로 교체</span></div>
+      <div class="kpi"><span class="num">에이전트 생성</span><span class="lbl">poc-index-agent.md 작성</span></div>
+      <div class="kpi"><span class="num">입력 처리 결과</span><span class="lbl">sample/input-2.txt → app/index.html</span></div>
+      <div class="kpi"><span class="num">리뷰·평가 완료</span><span class="lbl">result/review_index.html.md (리뷰+평가 통합)</span></div>
+      <div class="kpi"><span class="num">실습 확인</span><span class="lbl">결과 화면·스킬·앱 에이전트 존재 확인</span></div>
+    </div>
+    <div class="callout ok" style="background:#dcfce1;border:1px solid #bbf7d0;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13px;color:#16a34a;">
+      <strong>✓ 확인된 세 가지:</strong> ① 작업 표로 만든 결과 화면 있음 (app/index.html) · ② 내 스킬 있음 (ax-workflow/SKILL.md) · ③ 내 앱 에이전트 있음 (agent/poc-index-agent.md)
+    </div>
+    <div class="callout" style="background:#fef3c7;border:1px solid #fde68a;border-radius:8px;padding:10px 14px;margin-top:8px;font-size:13px;color:#92400e;">
+      <strong>○ 남은 것:</strong> 리뷰 고칠 점 반영 전 — 평가 담당 의견: 성공 기준 표의 '점수(0/100)' 열이 지금 값(0건)과 혼동될 수 있음. 점수 산정 기준을 간단히 메모해 두면 더 분명함 (지금 단계에서는 큰 문제 아님).
+    </div>
+    <div class="foot">
+    현황판 — 과제 실습 + 오늘 한 작업 (POC) · 김지수 · 취준생 · 2026-12-28 작성
+  </div>
+</div>
+</body>
+</html>

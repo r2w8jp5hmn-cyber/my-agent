@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>샘플 입력 처리 결과 — input-2.txt</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "맑은 고딕", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      background: #f8f9fc; color: #1a1a2e; line-height: 1.7;
+      padding: 40px 24px; max-width: 760px; margin: 0 auto; word-break: keep-all;
+    }
+    h1 { font-size: 1.8rem; margin-bottom: 4px; color: #1a1a2e; }
+    .subtitle { color: #6b7280; font-size: 0.95rem; margin-bottom: 24px; border-bottom: 1px solid #e5e7eb; padding-bottom: 12px; }
+    .panel { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px 22px; margin-bottom: 16px; }
+    .panel h2 { font-size: 1.1rem; margin-bottom: 12px; color: #1a1a2e; padding-bottom: 6px; border-bottom: 2px solid #1a56db; }
+    .section-key { font-weight: 600; color: #374151; margin-bottom: 4px; }
+    .section-value { color: #374151; font-size: 0.95rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.9rem; }
+    th, td { border: 1px solid #d1d5db; padding: 7px 10px; text-align: left; vertical-align: top; }
+    th { background: #f3f4f6; font-weight: 600; color: #374151; }
+    .num-bold { font-weight: 700; color: #1a56db; }
+    .label { font-weight: 600; color: #374151; display: inline-block; min-width: 90px; }
+    .work { color: #1a7f3a; font-weight: 600; }
+    .nonwork { color: #b45309; font-weight: 600; }
+    .muted { color: #6b7280; font-size: 0.9rem; }
+    .note { background: #fdf3e7; border: 1px solid #e8c49a; border-radius: 8px; padding: 12px 16px; margin-top: 12px; font-size: 0.9rem; }
+    .note strong { color: #b45309; }
+    .appendix { margin-top: 28px; border-top: 1px solid #e5e7eb; padding-top: 12px; }
+    .appendix .muted { font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <h1>샘플 입력 처리 결과 — input-2.txt</h1>
+  <p class="subtitle">에이전트 스타일(Classifier → Extractor → FollowupDecision)로 처리한 결과 화면 · POC 분류·추출 에이전트 사용</p>
+
+  <!-- ===== 입력 정보 ===== -->
+  <div class="panel">
+    <h2>입력 — sample/input-2.txt</h2>
+    <table>
+      <tbody>
+        <tr><td class="label">번호</td><td>MISS-002</td></tr>
+        <tr><td class="label">시간</td><td>09:42</td></tr>
+        <tr><td class="label">보낸 사람</td><td>동료 이민호</td></tr>
+        <tr><td class="label">채널</td><td>#개발-이슈</td></tr>
+        <tr><td class="label">내용</td><td><strong>[버그] 로그인 후 리다이렉트 오류 — 확인 부탁</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== 처리 결과 ===== -->
+  <div class="panel">
+    <h2>처리 결과</h2>
+
+    <!-- 1) 분류 -->
+    <table>
+      <tbody>
+        <tr>
+          <td class="label">분류 (Classifier)</td>
+          <td><span class="nonwork">비업무</span> <span class="muted">(confidence=0.40)</span></td>
+        </tr>
+        <tr>
+          <td class="label">판단 근거</td>
+          <td>
+            뚜렷한 작업지시/결과물/기한/완료확인 신호가 없어 비업무로 보수적으로 판단.
+            <span class="muted">(현재 규칙: _WORK_VERBS에 "확인 부탁"이 정확히 일치하지 않고, _RESULT_NODES에 "버그"가 없어 업무 신호 미감지)</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="label">사용 신호</td>
+          <td>없음 (신호 미감지)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 2) 추출 -->
+    <table style="margin-top:12px;">
+      <tbody>
+        <tr>
+          <td class="label">담당자 (assignee)</td>
+          <td>미지정 <span class="muted">(confidence=0.00, 멘션 없음)</span></td>
+        </tr>
+        <tr>
+          <td class="label">기한 (due)</td>
+          <td>없음 <span class="muted">(confidence=0.00, 기한 표현 미감지)</span></td>
+        </tr>
+        <tr>
+          <td class="label">업무내용</td>
+          <td><em>없음</em> <span class="muted">(confidence=0.00, 비업무 분류 → 추출 의미 없음)</span></td>
+        </tr>
+        <tr>
+          <td class="label">DM 제외</td>
+          <td>아니오 (is_dm=False, 채널 메시지)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 3) 팔로우업 결정 -->
+    <table style="margin-top:12px;">
+      <tbody>
+        <tr>
+          <td class="label">팔로우업 방식</td>
+          <td>채널 게시 <span class="muted">(담당자 미지정)</span></td>
+        </tr>
+        <tr>
+          <td class="label">대상</td>
+          <td>#개발-이슈 (채널)</td>
+        </tr>
+        <tr>
+          <td class="label">팔로우업 메시지</td>
+          <td><code>[업무 확인 요청] 담당자 미지정 업무: '' (기한 미정). 담당자 확인 부탁드립니다.</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== 에이전트 스타일 설명 ===== -->
+  <div class="panel">
+    <h2>사용한 에이전트 스타일</h2>
+    <table>
+      <tbody>
+        <tr>
+          <td class="label">Classifier</td>
+          <td>
+            <code>agent/classifier.py</code> — ClassifyInput 구성 후 <code>Classifierclassify()</code> 실행.
+            LLMResponder 인터페이스(MockResponder / 규칙 기반)로 분류.
+          </td>
+        </tr>
+        <tr>
+          <td class="label">Extractor</td>
+          <td>
+            <code>agent/extractor.py</code> — 분류 결과와 ClassifyInput을 받아 <code>extract_task()</code> 실행.
+            담당자(멘션 우선), 기한(텍스트 보존), 업무내용(원문 핵심 구절) 추출.
+          </td>
+        </tr>
+        <tr>
+          <td class="label">FollowupDecision</td>
+          <td>
+            <code>agent/extractor.py</code> — 추출된 Task 기반으로 <code>FollowupDecision</code>.
+            담당자 지정→DM, 미지정→채널 게시 결정.
+          </td>
+        </tr>
+        <tr>
+          <td class="label">LLM 응답</td>
+          <td>
+            <code>agent/llm_responder.py</code> — MockResponder(규칙 기반). credential 없이 동작.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== 비고 ===== -->
+  <div class="note">
+    <strong>비고 — 비업무 분류 관련</strong>
+    현재 규칙 기준 이 메시지는 <strong>비업무</strong>로 분류되었습니다.
+    실제 업무 맥락(버그 확인 요청)과 다르게 나온 이유로,
+    (1) <code>_RESULT_NODES</code> 목록에 "버그"가 없고,
+    (2) "확인 부탁"이 <code>_WORK_VERBS</code>의 "확인해/확인해줘/확인해주세요" 패턴과 정확히 일치하지 않기 때문입니다.
+    규칙을 보강하면(예: "_버그_"를 결과물 노드에 추가, "확인 부탁/확인 요청"을 작업 동사 패턴에 추가) 업무지시로 재분류될 수 있습니다.
+  </div>
+
+  <div class="appendix">
+    <p class="muted">이 결과 화면은 agent/classifier.py · agent/extractor.py · agent/llm_responder.py를 실제 실행하여 얻은 결과를 기록한 것입니다. · 2026-12-23</p>
+  </div>
+
+</body>
+</html>

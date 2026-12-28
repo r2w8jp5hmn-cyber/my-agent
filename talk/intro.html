@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AX 컨설턴트 POC — 과제 소개</title>
+<style>
+  :root {
+    --ink: #1f2937;
+    --muted: #667085;
+    --line: #e4e7ec;
+    --soft: #f6f7f9;
+    --accent: #2f5fd0;
+    --accent-soft: #eef3fd;
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --panel-2: #334155;
+    --white: #f8fafc;
+    --gold: #fbbf24;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, #1e3a5f 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, #1a2e4a 0%, transparent 55%),
+      var(--bg);
+    color: var(--white);
+    font: 28px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 20px;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    overflow-x: hidden;
+  }
+
+  .stage {
+    width: 100%;
+    max-width: 960px;
+  }
+
+  /* ── 상단 라벨 ── */
+  .tag-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .tag .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .meta {
+    margin-left: auto;
+    font-size: 24px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* ── 제목 ── */
+  .title-block {
+    margin-bottom: 28px;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    margin-bottom: 16px;
+    transform: translateY(-2px);
+  }
+
+  h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    color: var(--white);
+    text-align: center;
+  }
+
+  h1 .accent-word {
+    color: var(--accent);
+    position: relative;
+  }
+
+  h1 .accent-word::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4px;
+    height: 8px;
+    background: rgba(47, 95, 208, 0.35);
+    border-radius: 4px;
+    z-index: -1;
+  }
+
+  .subtitle {
+    margin-top: 18px;
+    font-size: 26px;
+    color: #94a3b8;
+    text-align: center;
+    line-height: 1.5;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ── 구분선 ── */
+  .divider {
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    border-radius: 4px;
+    margin: 24px auto;
+  }
+
+  /* ── 카드 그리드 ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  @media (max-width: 800px) {
+    .card-grid { grid-template-columns: 1fr; }
+    body { font-size: 26px; padding: 32px 16px; }
+    h1 { font-size: 40px; }
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 24px 22px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  .card-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+    background: var(--panel-2);
+    color: var(--accent);
+  }
+
+  .card-icon.problem { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+  .card-icon.goal  { background: rgba(52, 211, 153, 0.15); color: #34d399; }
+  .card-icon.scope { background: rgba(251, 191, 36, 0.15); color: var(--gold); }
+
+  .card-label {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .card-body {
+    font-size: 25px;
+    line-height: 1.55;
+    color: #cbd5e1;
+  }
+
+  .card-body strong {
+    color: var(--white);
+    font-weight: 700;
+  }
+
+  .card-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+  }
+
+  .card-list li {
+    padding: 8px 0 8px 32px;
+    position: relative;
+    font-size: 25px;
+    line-height: 1.5;
+    color: #cbd5e1;
+    border-bottom: 1px solid #1e293b;
+  }
+
+  .card-list li:last-child { border-bottom: 0; }
+
+  .card-list li::before {
+    content: "›";
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 28px;
+  }
+
+  /* ── 핵심 포인트 배너 ── */
+  .highlight {
+    margin: 24px 0;
+    padding: 22px 28px;
+    background: linear-gradient(135deg, rgba(47, 95, 208, 0.18), rgba(251, 191, 36, 0.10));
+    border: 1px solid rgba(47, 95, 208, 0.4);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .highlight-symbol {
+    font-size: 42px;
+    color: var(--gold);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .highlight-text {
+    font-size: 26px;
+    line-height: 1.5;
+    color: #e2e8f0;
+  }
+
+  .highlight-text strong {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* ── 워크플로우 요약 ── */
+  .flow-block {
+    margin: 24px 0;
+    padding: 22px 24px;
+    background: var(--panel);
+    border: 1px solid #334155;
+    border-radius: 16px;
+  }
+
+  .flow-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+
+  .flow-steps {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  .flow-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px 0 0;
+    font-size: 24px;
+    color: #cbd5e1;
+    white-space: nowrap;
+  }
+
+  .flow-step .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 24px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .flow-arrow {
+    color: var(--accent);
+    font-size: 24px;
+    padding: 0 4px;
+    flex-shrink: 0;
+  }
+
+  /* ── 실험 환경 테이블 ── */
+  .env-table {
+    margin: 24px 0 0;
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .env-table th,
+  .env-table td {
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 24px;
+    border-bottom: 1px solid #1e293b;
+    color: #cbd5e1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .env-table th {
+    color: var(--muted);
+    font-weight: 600;
+    background: rgba(0,0,0,0.2);
+    border-bottom: 1px solid #334155;
+    text-align: center;
+  }
+
+  .env-table th:nth-child(1),
+  .env-table td:nth-child(1) { width: 18%; }
+
+  .env-table th:nth-child(2),
+  .env-table td:nth-child(2) { width: 17%; }
+
+  .env-table th:nth-child(3),
+  .env-table td:nth-child(3) {
+    width: 26%;
+    white-space: normal;
+    line-height: 1.4;
+  }
+
+  .env-table th:nth-child(4),
+  .env-table td:nth-child(4) { width: 39%; }
+
+  .env-table td { color: var(--white); font-weight: 500; }
+  .env-table tbody tr:last-child td { border-bottom: 0; }
+
+  /* ── 하단 푸터 ── */
+  .foot {
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 24px;
+    color: var(--muted);
+  }
+
+  .criteria {
+    margin: 24px 0 0;
+    padding: 20px 24px;
+    background: rgba(0,0,0,0.25);
+    border: 1px solid #334155;
+    border-radius: 12px;
+  }
+
+  .criteria-title {
+    font-size: 24px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .criteria-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #1e293b;
+    font-size: 24px;
+  }
+
+  .criteria-row:last-child { border-bottom: 0; }
+
+  .criteria-label {
+    color: #94a3b8;
+    font-weight: 600;
+    min-width: 80px;
+  }
+
+  .criteria-current {
+    color: #f87171;
+    font-weight: 700;
+    min-width: 60px;
+  }
+
+  .criteria-arrow {
+    color: var(--accent);
+    font-size: 24px;
+  }
+
+  .criteria-target {
+    color: #34d399;
+    font-weight: 700;
+    min-width: 80px;
+  }
+
+  .criteria-note {
+    margin-top: 10px;
+    font-size: 22px;
+    color: #64748b;
+    line-height: 1.4;
+  }
+
+  .foot-right {
+    display: flex;
+    gap: 24px;
+  }
+
+  .foot-right span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .foot-right .label {
+    color: var(--muted);
+  }
+
+  .foot-right .value {
+    color: var(--white);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- 상단 라벨 -->
+  <div class="tag-row">
+    <span class="tag"><span class="dot"></span> POC 프로젝트</span>
+    <span class="meta">발표 도입</span>
+  </div>
+
+  <!-- 제목 -->
+  <div class="title-block">
+    <span class="eyebrow">AX 컨설턴트 · Proof of Concept</span>
+    <h1>
+      슬랙 채팅 업무지시<br>
+      <span class="accent-word">자동 식별 및 관리</span>
+    </h1>
+    <p class="subtitle">
+      채팅 기반 협업 환경에서 AI로 업무 지시를 자동으로 식별·구조화하여<br>
+      업무 누락을 줄이고 진행 상황을 쉽게 파악할 수 있는지 검증합니다.
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 핵심 카드 3개 -->
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon problem">&#9888;</div>
+      <div class="card-label">문제 정의</div>
+      <div class="card-body">
+        채팅 기반 협업에서<br>
+        <strong>업무지시, 일반 대화, 정보 공유가 혼재</strong>합니다.
+      </div>
+      <ul class="card-list">
+        <li>개별 업무 담당자와 진행 상태 추적이 어려움</li>
+        <li>업무 누락 · 담당자 불명확 · 중복 배정 발생 가능</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-icon goal">&#10003;</div>
+      <div class="card-label">목표</div>
+      <div class="card-body">
+        AI로 채팅창 내 <strong>업무 지시를 자동 식별·구조화하여</strong><br>
+        관리 가능성을 검증합니다.
+      </div>
+      <ul class="card-list">
+        <li>업무지시 누락 감소</li>
+        <li>누구나 업무 진행 상황을 쉽게 파악</li>
+        <li>기술적 실현 가능성(PoC) 검증</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-icon scope">&#9670;</div>
+      <div class="card-label">구현 범위</div>
+      <div class="card-body">
+        아래 <strong>5가지 기능</strong>을 구현·검증합니다.
+      </div>
+      <ul class="card-list">
+        <li>업무지시 / 비업무 메시지 분류</li>
+        <li>업무 담당자 식별 및 알림 전송</li>
+        <li>담당자 미지정 업무탐지 및 주의 알림</li>
+        <li>업무 현황판 신규 등록</li>
+        <li>업무 완료 처리 및 현황판 상태 업데이트</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 핵심 포인트 배너 -->
+  <div class="highlight">
+    <div class="highlight-symbol">&#9733;</div>
+    <div class="highlight-text">
+      <strong>이번 POC의 핵심</strong>은 슬랙 단일 채널에서 테스트봇과 사용자 1명이 사전에 구성한 테스트 메시지를 활용해,
+      AI가 채팅 속 업무 지시를 얼마나 정확하게 <strong>식별·분류</strong>하고 <strong>알림으로 연계</strong>하는지 확인하는 것입니다.
+    </div>
+  </div>
+
+  <!-- 실험 환경 요약 -->
+  <div class="flow-block">
+    <div class="flow-title">실험 환경 및 구현 방식</div>
+    <div class="flow-steps">
+      <div class="flow-step"><span class="num">1</span>슬랙 이벤트 API로 메시지 수집</div>
+      <span class="flow-arrow">&#8594;</span>
+      <div class="flow-step"><span class="num">2</span>LLM API로 업무지시 분류</div>
+      <span class="flow-arrow">&#8594;</span>
+      <div class="flow-step"><span class="num">3</span>슬랙 멘션 파싱으로 담당자 식별</div>
+      <span class="flow-arrow">&#8594;</span>
+      <div class="flow-step"><span class="num">4</span>알림 전송 · 현황판 등록 · 완료 처리</div>
+    </div>
+  </div>
+
+  <table class="env-table">
+    <thead>
+      <tr><th>플랫폼</th><th>대상</th><th>참여자</th><th>데이터</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>슬랙</td>
+        <td>단일 채널</td>
+        <td>사용자 1명 및 테스트봇</td>
+        <td>사전에 구성한 테스트 메시지</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 성공기준 목표 예시 -->
+  <div class="criteria">
+    <div class="criteria-title">성공기준 — 목표 예시 (추정치)</div>
+    <div class="criteria-row">
+      <span class="criteria-label">precision</span>
+      <span class="criteria-current">0.75</span>
+      <span class="criteria-arrow">&#8594;</span>
+      <span class="criteria-target">0.85 이상</span>
+    </div>
+    <div class="criteria-row">
+      <span class="criteria-label">recall</span>
+      <span class="criteria-current">0.70</span>
+      <span class="criteria-arrow">&#8594;</span>
+      <span class="criteria-target">0.80 이상</span>
+    </div>
+    <div class="criteria-note">최초 분류 성능 측정 후, 오탐 원인을 바탕으로 후속 평가 목표를 설정하는 기준으로 활용</div>
+  </div>
+
+  <!-- 하단 푸터 -->
+  <div class="foot">
+    <span>AX 컨설턴트 POC · 기술적 실현 가능성 검증</span>
+    <div class="foot-right">
+      <span><span class="label">검증 지표</span> <span class="value">precision · recall</span></span>
+      <span><span class="label">유형</span> <span class="value">Proof of Concept</span></span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
