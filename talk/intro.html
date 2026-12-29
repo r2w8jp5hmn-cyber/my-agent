@@ -455,6 +455,29 @@
     color: var(--white);
     font-weight: 600;
   }
+
+body{padding:2.4vh 3vw;justify-content:flex-start;word-break:keep-all}
+.stage{max-width:1380px;margin:auto 0}
+.tag-row{margin-bottom:1.4vh}.tag,.meta,.eyebrow{font-size:clamp(15px,1.3vw,21px)}
+.tag{padding:5px 14px}.title-block{margin-bottom:1.6vh}
+.eyebrow{margin-bottom:.4vh}h1{font-size:clamp(30px,min(4vw,5.8vh),62px);line-height:1.2}
+.subtitle{margin-top:1vh;font-size:clamp(17px,min(1.65vw,2.55vh),27px);max-width:none;line-height:1.4}
+.foot{font-size:clamp(14px,1.2vw,19px);margin-top:1.6vh;gap:1.6vw;flex-wrap:wrap}
+summary{cursor:pointer}
+@media(max-width:900px){body{padding:18px 14px}.stage{margin:0}.tag-row{margin-bottom:18px}.subtitle br{display:none}.foot{gap:10px}}
+
+.divider{margin:1.2vh auto}.card-grid{margin:1.6vh 0;gap:1.3vw}
+.card{padding:1.9vh 1.5vw}.card-icon{float:left;width:1.65em;height:1.65em;margin:0 .6em 0 0;font-size:clamp(17px,1.6vw,24px)}
+.card-label{font-size:clamp(19px,1.7vw,27px);line-height:1.6;margin-bottom:1vh}
+.card-body,.card-list li,.criteria-row,.highlight-text{font-size:clamp(15px,min(1.38vw,2.13vh),23px);line-height:1.45}
+.card-body{clear:both}.card-list{margin-top:.65vh}.card-list li{padding:.44vh 0 .44vh 1.1em}.card-list li:before{font-size:1em;top:.44vh}
+.highlight{margin:1.5vh 0;padding:1.25vh 1.5vw;gap:1vw}.highlight-symbol{font-size:1em}
+.criteria{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:1.3vh 1.5vw}
+.criteria-title{font-size:clamp(16px,1.35vw,21px);margin:0}.criteria-row{padding:0;border:0;gap:8px}.criteria-label,.criteria-target{min-width:0}
+summary{font-size:clamp(14px,1.15vw,18px);margin-top:1.2vh;text-align:center}
+.flow-steps{flex-wrap:wrap;gap:8px}.flow-step,.env-table td,.env-table th{font-size:16px;padding:6px}
+@media(max-width:900px){.card-grid{grid-template-columns:1fr;gap:12px}.card,.highlight,.criteria{padding:16px}.criteria{display:grid}.flow-block{overflow:auto}.env-table{min-width:530px}.flow-arrow{display:none}.flow-steps{display:grid}.card-body,.card-list li,.highlight-text{font-size:17px}}
+
 </style>
 </head>
 <body>
@@ -463,14 +486,14 @@
   <!-- 상단 라벨 -->
   <div class="tag-row">
     <span class="tag"><span class="dot"></span> POC 프로젝트</span>
-    <span class="meta">발표 도입</span>
+    <span class="meta">발표 도입 · 김지수</span>
   </div>
 
   <!-- 제목 -->
   <div class="title-block">
     <span class="eyebrow">AX 컨설턴트 · Proof of Concept</span>
     <h1>
-      슬랙 채팅 업무지시<br>
+      슬랙 채팅 업무지시 
       <span class="accent-word">자동 식별 및 관리</span>
     </h1>
     <p class="subtitle">
@@ -500,7 +523,7 @@
       <div class="card-icon goal">&#10003;</div>
       <div class="card-label">목표</div>
       <div class="card-body">
-        AI로 채팅창 내 <strong>업무 지시를 자동 식별·구조화하여</strong><br>
+        AI로 채팅창 내 <strong>업무 지시를 자동 식별·구조화하여</strong> 
         관리 가능성을 검증합니다.
       </div>
       <ul class="card-list">
@@ -530,14 +553,20 @@
   <div class="highlight">
     <div class="highlight-symbol">&#9733;</div>
     <div class="highlight-text">
-      <strong>이번 POC의 핵심</strong>은 슬랙 단일 채널에서 테스트봇과 사용자 1명이 사전에 구성한 테스트 메시지를 활용해,
-      AI가 채팅 속 업무 지시를 얼마나 정확하게 <strong>식별·분류</strong>하고 <strong>알림으로 연계</strong>하는지 확인하는 것입니다.
+      <strong>이번 POC의 핵심</strong>은 채팅 속 업무 지시를 얼마나 정확하게 <strong>식별·분류</strong>하고 <strong>알림으로 연계</strong>하는지 확인하는 것입니다.
     </div>
   </div>
 
-  <!-- 실험 환경 요약 -->
+  <div class="criteria">
+    <div class="criteria-title" style="grid-column:1/-1;flex-basis:100%;text-align:center;font-size:clamp(20px,2vw,30px)">원본 규칙 분류 <span class="criteria-target">16/30건 성공 (53.3%)</span></div>
+    <div class="criteria-row"><span class="criteria-label">수정본 · 모의 알림</span></div>
+    <div class="criteria-row">업무지시 알림 <span class="criteria-target">14/15건</span></div>
+    <div class="criteria-row">일반 대화 무알림 <span class="criteria-target">12/15건</span></div>
+    <div class="criteria-row"><span class="criteria-label">실제 Slack</span> DM 수신 확인</div>
+  </div>
+  <details><summary>실험 환경 및 구현 방식</summary>
   <div class="flow-block">
-    <div class="flow-title">실험 환경 및 구현 방식</div>
+    
     <div class="flow-steps">
       <div class="flow-step"><span class="num">1</span>슬랙 이벤트 API로 메시지 수집</div>
       <span class="flow-arrow">&#8594;</span>
@@ -558,38 +587,12 @@
         <td>슬랙</td>
         <td>단일 채널</td>
         <td>사용자 1명 및 테스트봇</td>
-        <td>사전에 구성한 테스트 메시지</td>
+        <td>기존 20건 · 신규 10건 (로컬)</td>
       </tr>
     </tbody>
   </table>
 
-  <!-- 성공기준 목표 예시 -->
-  <div class="criteria">
-    <div class="criteria-title">성공기준 — 목표 예시 (추정치)</div>
-    <div class="criteria-row">
-      <span class="criteria-label">precision</span>
-      <span class="criteria-current">0.75</span>
-      <span class="criteria-arrow">&#8594;</span>
-      <span class="criteria-target">0.85 이상</span>
-    </div>
-    <div class="criteria-row">
-      <span class="criteria-label">recall</span>
-      <span class="criteria-current">0.70</span>
-      <span class="criteria-arrow">&#8594;</span>
-      <span class="criteria-target">0.80 이상</span>
-    </div>
-    <div class="criteria-note">최초 분류 성능 측정 후, 오탐 원인을 바탕으로 후속 평가 목표를 설정하는 기준으로 활용</div>
-  </div>
-
-  <!-- 하단 푸터 -->
-  <div class="foot">
-    <span>AX 컨설턴트 POC · 기술적 실현 가능성 검증</span>
-    <div class="foot-right">
-      <span><span class="label">검증 지표</span> <span class="value">precision · recall</span></span>
-      <span><span class="label">유형</span> <span class="value">Proof of Concept</span></span>
-    </div>
-  </div>
-
+  </details>
 </div>
 </body>
 </html>

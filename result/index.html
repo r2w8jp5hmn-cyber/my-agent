@@ -64,6 +64,7 @@
 
   .foot { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #94a3b8; }
   code { font-family: "SF Mono", Consolas, monospace; font-size: 12px; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; color: #0f172a; }
+.section{overflow:auto}.status-bar,.header-top,.section h2{flex-wrap:wrap}td.kpi{display:table-cell}table{min-width:560px}.section p{line-height:1.65}
 </style>
 </head>
 <body>
@@ -76,7 +77,7 @@
         <h1>현황판</h1>
         <div class="sub">과제 실습 + 오늘 한 작업 (POC) · 김지수 · 취준생 · 1인용</div>
       </div>
-      <div class="pill"><span class="dot"></span>Day 4 · 완료</div>
+      <div class="pill"><span class="dot"></span>Day 6 · 발표 준비</div>
     </div>
   </div>
 
@@ -87,20 +88,25 @@
       <div class="kpi"><span class="num">과제 이름</span><span class="lbl">슬랙레이더</span></div>
       <div class="kpi"><span class="num">담당자</span><span class="lbl">김지수 (취준생, 본인)</span></div>
     </div>
-    <p style="margin-top:8px;">입력 한 건을 넣으면 결과 화면 하나가 나오는 크기. HTML 파일 하나로 열어 바로 확인.</p>
+    <p style="margin-top:8px;">Slack 단일 채널 · 사용자 1명 · TestSolar 봇 1개</p>
   </div>
 
   <!-- 2. 지금과 목표 -->
   <div class="section">
-    <h2><span>2.</span><span>지금과 목표</span><span class="tag">원본 프롬프트 항목 2</span></h2>
+    <h2><span>2.</span><span>지금과 목표</span><span class="tag">업무 15건 · 비업무 15건</span></h2>
     <table class="solid">
-      <thead><tr><th>지표</th><th>지금 값</th><th>목표 값</th><th>재는 방법</th><th>점수</th></tr></thead>
-      <tbody>
-        <tr><td class="label">① 화면에 보이는 항목 수</td><td>0건</td><td>8건 / 8건 (100%)</td><td>파일을 열어 시간·보낸 사람·채널·내용 행 수 셈</td><td class="num">0 / 100</td></tr>
-        <tr><td class="label">② 상태 표시 항목 수</td><td>0건</td><td>8건 / 8건 (100%)</td><td>파일을 열어 각 항목 아래 "미처리" 텍스트 확인</td><td class="num">0 / 100</td></tr>
-        <tr><td class="label">③ HTML 파일 하나로 열기</td><td>열리지 않음</td><td>파일 하나로 브라우저에 표시됨</td><td>파일 아이콘을 더블클릭 또는 'Open With'로 브라우저에서 열어 확인</td><td class="num">0 / 100</td></tr>
-      </tbody>
-    </table>
+      <thead><tr><th>검증 대상</th><th>지표</th><th>결과</th><th>목표</th></tr></thead>
+<tbody>
+<tr><td class="label">원본 · 로컬 규칙</td><td>메시지 분류 정확도</td><td><strong>16/30 (53.3%)</strong></td><td>—</td></tr>
+<tr><td>원본 · 로컬 규칙</td><td>정밀도 (Precision)</td><td>8/15 (53.3%)</td><td>85% 이상</td></tr>
+<tr><td>원본 · 로컬 규칙</td><td>재현율 (Recall)</td><td>8/15 (53.3%)</td><td>80% 이상</td></tr>
+<tr><td class="label">수정본 · 모의 발송</td><td>업무 알림 성공률</td><td><strong>14/15 (93.3%)</strong></td><td>—</td></tr>
+<tr><td>수정본 · 모의 발송</td><td>담당자 지정 · DM</td><td>7/8</td><td>—</td></tr>
+<tr><td>수정본 · 모의 발송</td><td>담당자 미지정 · 채널 알림</td><td>7/7</td><td>—</td></tr>
+<tr><td>수정본 · 모의 발송</td><td>일반 대화 · 무알림</td><td>12/15 (80.0%)</td><td>—</td></tr>
+</tbody></table>
+    <p>원본은 기존 문장 14/20건, 신규 문장 2/10건을 맞혔습니다. 수정본의 알림 동작은 별도로 모의 테스트했습니다.</p>
+    <p><strong>성공 기준</strong>　업무 요청은 지정된 담당자에게 DM을 보내거나, 담당자가 없으면 채널에 한 번 알리면 성공입니다. 일반 대화는 알림이 없어야 통과합니다. 실제 Slack 수신 건수는 집계에서 제외했습니다.</p>
   </div>
 
   <!-- 3. 로드맵 -->
@@ -122,7 +128,7 @@
    리뷰·평가 완료 ✅
    리뷰 고칠 점 반영 ○ (진행 전)</td><td class="kpi ok" style="justify-content:center;">진행 중</td></tr>
         <tr><td class="label">Day 5</td><td>GitHub에 올리고 공개 주소 만듦</td><td>깃허브에 올리고 공개 주소를 만들었다 ✅</td><td class="kpi ok" style="justify-content:center;">완료</td></tr>
-        <tr><td class="label">Day 6</td><td>발표</td><td>정리된 내용 발표 ✅</td><td class="kpi todo" style="justify-content:center;">예정</td></tr>
+        <tr><td class="label">Day 6</td><td>발표</td><td>정리된 내용 발표</td><td class="kpi todo" style="justify-content:center;">예정</td></tr>
       </tbody>
     </table>
   </div>
@@ -131,10 +137,10 @@
   <div class="section">
     <h2><span>4.</span><span>막힌 것과 도움이 필요한 것</span><span class="tag">원본 프롬프트 항목 4</span></h2>
     <div class="callout" style="background:#fef3c7;border:1px solid #fde68a;border-radius:8px;padding:10px 14px;margin-bottom:8px;font-size:13px;color:#92400e;">
-      <strong>막힌 것:</strong> 없음.
+      <strong>수정본 모의 발송</strong>　잘못 보낸 알림 3건 · 누락 1건
     </div>
     <div class="callout" style="background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px;font-size:13px;color:#475569;">
-      <strong>도움이 필요한 것:</strong> 없음.
+      <strong>미측정</strong>　Solar API 분류 성능 · 업무 원문 재탐색 시간
     </div>
   </div>
 
@@ -142,6 +148,7 @@
   <div class="section">
     <h2><span>5.</span><span>결과물 링크</span><span class="tag">원본 프롬프트 항목 5</span></h2>
     <div class="links">
+      <a href="talk/intro.html">과제 소개</a> <a href="talk/roadmap.html">검증 결과 및 로드맵</a>
       <a href="topic/topic.html">topic.html</a>
       <a href="work/tasks.md">work/tasks.md</a>
       <a href="agent/agents-plan.md">agent/agents-plan.md</a>
@@ -163,10 +170,10 @@
     <h2><span>✔</span><span>오늘 한 작업 — Slack 업무누락 탐지 AI (POC)</span><span class="tag">실습 추가</span></h2>
     <div class="status-bar" style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:10px;font-size:13px;">
       <span class="k" style="color:#64748b;">POC 진행 현황</span>
-      <span class="v" style="font-weight:600;color:#0f172a;">Day 4 완료 · Slack 단일 채널(3명 이상, DM 제외) · 카톡 배제 · 4단계 워크플로우 완료</span>
+      <span class="v" style="font-weight:600;color:#0f172a;">수정본 모의 발송 · 업무 알림 14/15건 성공</span>
       <span class="spacer" style="flex:1;"></span>
-      <span class="chip green">Socket Mode 연결 성공</span>
-      <span class="chip amber">Bot Token 재확인 필요</span>
+      <span class="chip green">Slack DM 수신 확인</span>
+      <span class="chip amber">Solar 성능 미측정</span>
     </div>
 
     <h3>⑤ 오늘 한 작업 요약</h3>
@@ -184,10 +191,9 @@
       <strong>✓ 확인된 세 가지:</strong> ① 작업 표로 만든 결과 화면 있음 (app/index.html) · ② 내 스킬 있음 (ax-workflow/SKILL.md) · ③ 내 앱 에이전트 있음 (agent/poc-index-agent.md)
     </div>
     <div class="callout" style="background:#fef3c7;border:1px solid #fde68a;border-radius:8px;padding:10px 14px;margin-top:8px;font-size:13px;color:#92400e;">
-      <strong>○ 남은 것:</strong> 리뷰 고칠 점 반영 전 — 평가 담당 의견: 성공 기준 표의 '점수(0/100)' 열이 지금 값(0건)과 혼동될 수 있음. 점수 산정 기준을 간단히 메모해 두면 더 분명함 (지금 단계에서는 큰 문제 아님).
-    </div>
-    <div class="foot">
-    현황판 — 과제 실습 + 오늘 한 작업 (POC) · 김지수 · 취준생 · 2026-12-28 작성
+      <strong>○ 남은 것</strong>　Slack에서 신규 문장으로 재검증</div>
+    </div><div class="foot">
+    현황판 — 과제 실습 + 오늘 한 작업 (POC) · 김지수 · 취준생 · 2026-12-29 수정
   </div>
 </div>
 </body>
